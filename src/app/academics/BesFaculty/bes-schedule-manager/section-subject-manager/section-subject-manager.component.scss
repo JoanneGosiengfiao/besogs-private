@@ -14,7 +14,7 @@
 
 .subject-layout {
     display: grid;
-    grid-template-columns: minmax(240px, 1fr) minmax(0, 3fr);
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
     gap: 24px;
     padding: 24px;
 }
@@ -36,6 +36,50 @@
 .year-picker {
     flex: 1;
     min-width: 0;
+}
+
+.search-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .section-search { min-width: 0; }
+    .filters-active {
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 7px;
+            height: 7px;
+            border: 2px solid white;
+            border-radius: 50%;
+            background: #294a70;
+            pointer-events: none;
+        }
+    }
+}
+
+.section-filters {
+    > button {
+        display: block;
+        margin-left: auto;
+    }
+
+    padding: 8px 12px;
+    max-height: 32vh;
+    overflow: auto;
+    border: 1px solid #e1e7ee;
+    border-radius: 8px;
+
+    summary { padding: 8px 0; cursor: pointer; font-weight: 600; }
+    mat-checkbox { display: block; padding: 4px 0; }
+}
+
+.section-search {
+    width: 100%;
 }
 
 .section-results {

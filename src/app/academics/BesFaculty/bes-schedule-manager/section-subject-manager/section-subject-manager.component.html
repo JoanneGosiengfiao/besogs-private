@@ -21,6 +21,30 @@
           <mat-icon>refresh</mat-icon>
         </button>
       </div>
+      <div class="search-controls">
+      <mat-form-field appearance="standard" class="section-search">
+        <mat-label>Search sections</mat-label>
+        <input #searchInput matInput type="text" [ngModel]="searchTerm" (ngModelChange)="filterSections($event)">
+        <button *ngIf="searchTerm" matSuffix mat-icon-button type="button" aria-label="Clear section search"
+          (click)="filterSections(''); searchInput.focus()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+        <button type="button" mat-icon-button matTooltip="Filter sections"
+          [attr.aria-label]="hasFilters ? 'Filter sections, filters active' : 'Filter sections'"
+          [disabled]="!sections.length" [class.filters-active]="hasFilters" [attr.aria-expanded]="filtersOpen && sections.length > 0"
+          (click)="filtersOpen = !filtersOpen">
+          <mat-icon>filter_list</mat-icon>
+        </button>
+      </div>
+      <div *ngIf="filtersOpen && sections.length" class="section-filters">
+        <button type="button" mat-button color="primary" [disabled]="!hasFilters" (click)="clearFilters()">Clear filters</button>
+        <details *ngFor="let group of filterGroups" [hidden]="!group.options.length">
+          <summary>{{ group.label }} <span *ngIf="group.selected.size">({{ group.selected.size }})</span></summary>
+          <mat-checkbox *ngFor="let option of group.options" [checked]="group.selected.has(option)"
+            (change)="toggleFilter(group.selected, option, $event.checked)">{{ option }}</mat-checkbox>
+        </details>
+      </div>
       <h2 id="sections-heading" style="margin-top: 16px;">SECTIONS</h2>
       <div class="section-results" [attr.aria-busy]="loadingSections">
         <div *ngIf="loadingSections" class="section-loading" role="status">
@@ -33,8 +57,9 @@
           </button>
         </div>
         <p *ngIf="sectionMessage && !sectionsFailed" role="status">{{ sectionMessage }}</p>
-        <ul *ngIf="sections.length" class="section-list" aria-labelledby="sections-heading" tabindex="0">
-          <li *ngFor="let section of sections">
+        <p *ngIf="sections.length && !filteredSections.length" role="status">No matching sections.</p>
+        <ul *ngIf="filteredSections.length" class="section-list" aria-labelledby="sections-heading" tabindex="0">
+          <li *ngFor="let section of filteredSections">
             <div class="section-details">
               <strong>{{ section.sectionName }}</strong>
               <span>{{ section.programLevel }} · Year/Grade {{ section.yearOrGradeLevel }}</span>
