@@ -53,8 +53,8 @@ import { SubjectsPanelComponent } from '../../academics/BesFaculty/bes-schedule-
     EmployeeLookupComponent,
     AddAreaHeadComponent,
     AreaFacultyManagerComponent,
-    AddAreaFacultyComponent
-        SectionSubjectManagerComponent,
+    AddAreaFacultyComponent,
+    SectionSubjectManagerComponent,
     SubjectsPanelComponent
 
   ],
