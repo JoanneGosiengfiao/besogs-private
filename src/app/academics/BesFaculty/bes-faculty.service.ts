@@ -20,14 +20,14 @@ import {
 })
 export class BesFacultyService {
 
-  constructor(private http: HttpClient, private legacyHttp: Http, private global: GlobalService) { }
+  constructor(private httpClient: HttpClient, private http: Http, private global: GlobalService) { }
 
   private get headers(): HttpHeaders {
     return new HttpHeaders({ Authorization: 'Bearer ' + this.global.token });
   }
 
   getEmployeeEmployeeLookup(keyword) {
-    return this.legacyHttp.get(this.global.api + 'BESOnlineGradingSystem/Employee/EmployeeLookup/' + keyword, this.global.option);
+    return this.http.get(this.global.api + 'BESOnlineGradingSystem/Employee/EmployeeLookup/' + keyword, this.global.option);
   }
 
   getBesSection(params: BesSectionParams): Observable<APIResponse<BesSectionResponse>> {
@@ -39,7 +39,7 @@ export class BesFacultyService {
     if (params.status != null) queryParams.push('Status=' + encodeURIComponent(String(params.status)));
     const query = queryParams.length ? '?' + queryParams.join('&') : '';
 
-    return this.http.get<APIResponse<BesSectionResponse>>(
+    return this.httpClient.get<APIResponse<BesSectionResponse>>(
       `${this.global.api}BESOnlineGradingSystem/BES_Section${query}`,
       { headers: this.headers }
     );
@@ -51,7 +51,7 @@ export class BesFacultyService {
     if (params.programLevel != null) queryParams.push('ProgramLevel=' + encodeURIComponent(String(params.programLevel)));
     const query = queryParams.length ? '?' + queryParams.join('&') : '';
 
-    return this.http.get<APIResponse<BesCurriculumResponse>>(
+    return this.httpClient.get<APIResponse<BesCurriculumResponse>>(
       `${this.global.api}BESOnlineGradingSystem/BES_Curriculum${query}`,
       { headers: this.headers }
     );
@@ -65,7 +65,7 @@ export class BesFacultyService {
     // if (params.schoolYear != null) queryParams.push('SchoolYear=' + encodeURIComponent(String(params.schoolYear)));
     const query = queryParams.length ? '?' + queryParams.join('&') : '';
 
-    return this.http.get<APIResponse<BesCurriculumSubjectResponse>>(
+    return this.httpClient.get<APIResponse<BesCurriculumSubjectResponse>>(
       `${this.global.api}BESOnlineGradingSystem/BES_CurriculumSubject${query}`,
       { headers: this.headers }
     );
@@ -80,7 +80,7 @@ export class BesFacultyService {
     if (params.programID != null) queryParams.push('ProgramID=' + encodeURIComponent(String(params.programID)));
     const query = queryParams.length ? '?' + queryParams.join('&') : '';
 
-    return this.http.get<APIResponse<BesSectionSubjectResponse>>(
+    return this.httpClient.get<APIResponse<BesSectionSubjectResponse>>(
       `${this.global.api}BESOnlineGradingSystem/BES_Section_Subject${query}`,
       { headers: this.headers }
     );
