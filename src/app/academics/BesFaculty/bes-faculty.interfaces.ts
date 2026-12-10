@@ -45,8 +45,8 @@ export interface BesCurriculumResponse {
 export interface BesCurriculumSubjectParams {
   programID?: string | null;
   yearLevel?: string | null;
-  sectionID?: number | null;
-  schoolYear?: string | null;
+  // sectionID?: number | null;
+  // schoolYear?: string | null;
 }
 
 export interface BesCurriculumSubjectResponse {

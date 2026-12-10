@@ -1,5 +1,5 @@
 <header class="subjects-header">
-  <h2>SUBJECTS</h2>
+  <h2>SUBJECTS<ng-container *ngIf="sectionName"> - {{ sectionName }}</ng-container></h2>
   <div class="subjects-controls" *ngIf="sectionId != null">
     <mat-form-field appearance="outline" class="x">
       <mat-label>Filter subjects</mat-label>

@@ -11,6 +11,7 @@ import { BesFacultyService } from '../../../bes-faculty.service';
 })
 export class SubjectsPanelComponent implements OnChanges, OnDestroy {
   @Input() sectionId: number | null = null;
+  @Input() sectionName: string | null = null;
   state: 'idle' | 'loading' | 'error' | 'empty' | 'content' = 'idle';
   subjects: BesSectionSubjectResponse[] = [];
   filterText = '';
