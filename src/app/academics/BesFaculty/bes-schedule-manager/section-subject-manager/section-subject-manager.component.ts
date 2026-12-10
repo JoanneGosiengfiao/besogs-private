@@ -19,6 +19,7 @@ export class SectionSubjectManagerComponent implements OnInit, OnDestroy {
   sections: BesSectionResponse[] = [];
   sectionMessage = '';
   loadingSections = false;
+  sectionsFailed = false;
   private request = Subscription.EMPTY;
 
   constructor(private faculty: BesFacultyService, private global: GlobalService) { }
@@ -33,6 +34,7 @@ export class SectionSubjectManagerComponent implements OnInit, OnDestroy {
     this.sections = [];
     this.sectionMessage = '';
     this.loadingSections = true;
+    this.sectionsFailed = false;
     this.request = this.faculty.getBesSection({ schoolYear, status: true }).subscribe({
       next: response => {
         this.loadingSections = false;
@@ -40,6 +42,7 @@ export class SectionSubjectManagerComponent implements OnInit, OnDestroy {
         this.sectionMessage = this.sections.length ? '' : 'No active sections for this school year.';
       },
       error: () => {
+        this.sectionsFailed = true;
         this.loadingSections = false;
         this.sectionMessage = 'Could not load sections for this school year.';
         this.global.swalAlert('Error', this.sectionMessage, 'error');

@@ -10,25 +10,41 @@
   <mat-card-content class="subject-layout">
     <section class="subject-panel">
       <div class="year-controls">
-        <mat-form-field appearance="outline" class="year-picker">
+        <mat-form-field appearance="outline" class="year-picker x">
           <mat-label>School year</mat-label>
           <mat-select [value]="schoolYear" (selectionChange)="loadSections($event.value)">
             <mat-option *ngFor="let year of schoolYears" [value]="year.value">{{ year.label }}</mat-option>
           </mat-select>
         </mat-form-field>
-        <button type="button" mat-raised-button color="primary" matTooltip="Refresh"
-                aria-label="Refresh sections" [disabled]="loadingSections" (click)="loadSections(schoolYear)">
+        <button type="button" mat-raised-button color="primary" matTooltip="Refresh" aria-label="Refresh sections"
+          [disabled]="loadingSections" (click)="loadSections(schoolYear)">
           <mat-icon>refresh</mat-icon>
         </button>
       </div>
-      <h2 id="sections-heading">SECTIONS</h2>
+      <h2 id="sections-heading" style="margin-top: 16px;">SECTIONS</h2>
       <div class="section-results" [attr.aria-busy]="loadingSections">
         <div *ngIf="loadingSections" class="section-loading" role="status">
           <mat-spinner [diameter]="48" aria-label="Loading sections"></mat-spinner>
         </div>
-        <p *ngIf="sectionMessage" role="status">{{ sectionMessage }}</p>
+        <div *ngIf="sectionsFailed" class="section-error">
+          <p role="status">{{ sectionMessage }}</p>
+          <button type="button" mat-button color="primary" (click)="loadSections(schoolYear)">
+            Retry
+          </button>
+        </div>
+        <p *ngIf="sectionMessage && !sectionsFailed" role="status">{{ sectionMessage }}</p>
         <ul *ngIf="sections.length" class="section-list" aria-labelledby="sections-heading" tabindex="0">
-          <li *ngFor="let section of sections">{{ section.sectionName }}</li>
+          <li *ngFor="let section of sections">
+            <div class="section-details">
+              <strong>{{ section.sectionName }}</strong>
+              <span>{{ section.programLevel }} · Year/Grade {{ section.yearOrGradeLevel }}</span>
+              <span>Adviser: {{ section.adviserName || 'Unassigned' }}</span>
+            </div>
+            <span class="subject-count" title="Assigned subjects">
+              <strong>{{ section.assignedSubjects }}</strong>
+              {{ section.assignedSubjects === 1 ? 'subject' : 'subjects' }}
+            </span>
+          </li>
         </ul>
       </div>
     </section>
