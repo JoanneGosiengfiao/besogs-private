@@ -16,6 +16,7 @@ export class SectionSubjectManagerComponent implements OnInit, OnDestroy {
     { label: '2024-2025', value: '202425' }
   ];
   schoolYear = this.schoolYears[0].value;
+  selectedSectionId: number | null = null;
   sections: BesSectionResponse[] = [];
   filteredSections: BesSectionResponse[] = [];
   searchTerm = '';
@@ -71,6 +72,7 @@ export class SectionSubjectManagerComponent implements OnInit, OnDestroy {
       this.clearFilters();
     }
     this.schoolYear = schoolYear;
+    this.selectedSectionId = null;
     this.sections = [];
     this.filteredSections = [];
     this.sectionMessage = '';

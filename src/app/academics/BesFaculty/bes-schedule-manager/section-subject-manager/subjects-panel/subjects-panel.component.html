@@ -1,0 +1,44 @@
+<header class="subjects-header">
+  <h2>SUBJECTS</h2>
+  <div class="subjects-controls" *ngIf="sectionId != null">
+    <mat-form-field appearance="outline" class="x">
+      <mat-label>Filter subjects</mat-label>
+      <input matInput type="search" [ngModel]="filterText" (ngModelChange)="filterSubjects($event)"
+        [disabled]="state !== 'content'">
+    </mat-form-field>
+    <button type="button" mat-raised-button color="primary" matTooltip="Refresh subjects" aria-label="Refresh subjects"
+      [disabled]="state === 'loading'" (click)="loadSubjects()">
+      <mat-icon>refresh</mat-icon>
+    </button>
+    <button type="button" mat-raised-button color="primary" disabled>
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+</header>
+<div class="subjects-body" [ngSwitch]="state">
+  <div *ngSwitchCase="'idle'" class="panel-state">
+    <mat-icon aria-hidden="true">touch_app</mat-icon>
+    <p>Select a section to view its subjects.</p>
+  </div>
+  <div *ngSwitchCase="'loading'" class="panel-state" role="status">
+    <mat-spinner [diameter]="100" aria-label="Loading subjects"></mat-spinner>
+  </div>
+  <div *ngSwitchCase="'error'" class="panel-state">
+    <mat-icon aria-hidden="true">error_outline</mat-icon>
+    <p role="alert">Could not load subjects for this section.</p>
+    <button type="button" mat-button color="primary" (click)="loadSubjects()">Retry</button>
+  </div>
+  <div *ngSwitchCase="'empty'" class="panel-state" role="status">
+    <mat-icon aria-hidden="true">menu_book</mat-icon>
+    <p>No subjects assigned to this section.</p>
+  </div>
+  <ng-container *ngSwitchCase="'content'">
+    <p *ngIf="!filteredSubjects.length" class="panel-state" role="status">No matching subjects.</p>
+    <ul *ngIf="filteredSubjects.length" aria-label="Assigned subjects" style="margin-top: 25px;">
+      <li *ngFor="let subject of filteredSubjects">
+        <strong>{{ subject.subjectTitle }}</strong>
+        <span>{{ subject.subjectID }}</span>
+      </li>
+    </ul>
+  </ng-container>
+</div>

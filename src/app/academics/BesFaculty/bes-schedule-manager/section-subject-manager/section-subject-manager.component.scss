@@ -15,11 +15,16 @@
 .subject-layout {
     display: grid;
     grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+    grid-auto-rows: 72vh;
     gap: 24px;
     padding: 24px;
 }
 
 .subject-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
     padding: 16px;
     min-width: 0;
     border: 1px solid #e7eaf0;
@@ -83,7 +88,7 @@
 }
 
 .section-results {
-    height: 55vh;
+    flex: 1 0 6rem;
     margin-top: 12px;
     overflow-y: auto;
     padding-right: 6px;
@@ -146,7 +151,12 @@
     margin: 0;
     padding: 0;
 
-    li {
+    button {
+        width: 100%;
+        background: white;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         align-items: start;
@@ -158,6 +168,11 @@
 
     li + li {
         margin-top: 8px;
+    }
+
+    button:hover, button[aria-pressed="true"] {
+        border-color: #294a70;
+        background: #edf3fa;
     }
 }
 

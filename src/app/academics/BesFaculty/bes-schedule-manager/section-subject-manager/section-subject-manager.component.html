@@ -58,23 +58,26 @@
         </div>
         <p *ngIf="sectionMessage && !sectionsFailed" role="status">{{ sectionMessage }}</p>
         <p *ngIf="sections.length && !filteredSections.length" role="status">No matching sections.</p>
-        <ul *ngIf="filteredSections.length" class="section-list" aria-labelledby="sections-heading" tabindex="0">
+        <ul *ngIf="filteredSections.length" class="section-list" aria-labelledby="sections-heading">
           <li *ngFor="let section of filteredSections">
-            <div class="section-details">
-              <strong>{{ section.sectionName }}</strong>
-              <span>{{ section.programLevel }} · Year/Grade {{ section.yearOrGradeLevel }}</span>
-              <span>Adviser: {{ section.adviserName || 'Unassigned' }}</span>
-            </div>
-            <span class="subject-count" title="Assigned subjects">
-              <strong>{{ section.assignedSubjects }}</strong>
-              {{ section.assignedSubjects === 1 ? 'subject' : 'subjects' }}
-            </span>
+            <button type="button" [attr.aria-pressed]="selectedSectionId === section.sectionID"
+              (click)="selectedSectionId = section.sectionID">
+              <span class="section-details">
+                <strong>{{ section.sectionName }}</strong>
+                <span>{{ section.programLevel }} · Year/Grade {{ section.yearOrGradeLevel }}</span>
+                <span>Adviser: {{ section.adviserName || 'Unassigned' }}</span>
+              </span>
+              <span class="subject-count" title="Assigned subjects">
+                <strong>{{ section.assignedSubjects }}</strong>
+                {{ section.assignedSubjects === 1 ? 'subject' : 'subjects' }}
+              </span>
+            </button>
           </li>
         </ul>
       </div>
     </section>
     <section class="subject-panel">
-      <h2>SUBJECTS</h2>
+      <app-subjects-panel [sectionId]="selectedSectionId"></app-subjects-panel>
     </section>
   </mat-card-content>
 </mat-card>
