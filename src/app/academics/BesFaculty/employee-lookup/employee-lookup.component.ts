@@ -34,7 +34,7 @@ export class EmployeeLookupComponent implements OnInit {
       this.tempkeyword = this.keyword;
       this.arraystud = undefined;
 
-      this.bes.getEmployeeEmployeeLookup(this.keyword)
+      this.bes.getEmployeeLookup(this.keyword)
         .map(response => response.json())
         .subscribe(
           res => {

@@ -8,8 +8,32 @@ import { GlobalService } from '../../global.service';
 export class BesFacultyService {
 
   constructor(private http: Http, private global: GlobalService) { }
+
+  getEmployeeLookup(keyword) {
+    return this.http.get(this.global.api + 'BESOnlineGradingSystem/Employee/Lookup/' + keyword, this.global.option)
+  }
+
+  getEmployee(id) {
+    return this.http.get(this.global.api + 'BESOnlineGradingSystem/Employee/info/' + id, this.global.option)
+  }
+
+  getConstBesArea() {
+    return this.http.get(this.global.api + 'BESOnlineGradingSystem/Lookup/CONST_BES_Area', this.global.option)
+  }
+
+  getBesArea(schoolYear) {
+    return this.http.get(this.global.api + 'BESOnlineGradingSystem/BES_Area_Head?schoolYear=' + schoolYear, this.global.option)
+  }
   
-    getEmployeeEmployeeLookup(keyword) {
-    return this.http.get(this.global.api + 'BESOnlineGradingSystem/Employee/EmployeeLookup/' + keyword, this.global.option)
+  postBesArea(data) {
+    return this.http.post(this.global.api + 'BESOnlineGradingSystem/BES_Area_Head', data, this.global.option)
+  }
+  
+  putBesArea(id, data) {
+    return this.http.put(this.global.api + 'BESOnlineGradingSystem/BES_Area_Head/' + id, data, this.global.option)
+  }
+
+  deleteBesArea(id) {
+    return this.http.delete(this.global.api + 'BESOnlineGradingSystem/BES_Area_Head/' + id, this.global.option)
   }
 }
