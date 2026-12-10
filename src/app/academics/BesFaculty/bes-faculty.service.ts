@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 import { GlobalService } from '../../global.service';
 import {
   APIResponse,
@@ -20,10 +20,14 @@ import {
 })
 export class BesFacultyService {
 
-  constructor(private http: Http, private global: GlobalService) { }
+  constructor(private http: HttpClient, private legacyHttp: Http, private global: GlobalService) { }
+
+  private get headers(): HttpHeaders {
+    return new HttpHeaders({ Authorization: 'Bearer ' + this.global.token });
+  }
 
   getEmployeeEmployeeLookup(keyword) {
-    return this.http.get(this.global.api + 'BESOnlineGradingSystem/Employee/EmployeeLookup/' + keyword, this.global.option)
+    return this.legacyHttp.get(this.global.api + 'BESOnlineGradingSystem/Employee/EmployeeLookup/' + keyword, this.global.option);
   }
 
   getBesSection(params: BesSectionParams): Observable<APIResponse<BesSectionResponse>> {
@@ -35,8 +39,9 @@ export class BesFacultyService {
     if (params.status != null) queryParams.push('Status=' + encodeURIComponent(String(params.status)));
     const query = queryParams.length ? '?' + queryParams.join('&') : '';
 
-    return this.http.get(this.global.api + 'BESOnlineGradingSystem/BES_Section' + query, this.global.option).pipe(
-      map(response => response.json() as APIResponse<BesSectionResponse>)
+    return this.http.get<APIResponse<BesSectionResponse>>(
+      `${this.global.api}BESOnlineGradingSystem/BES_Section${query}`,
+      { headers: this.headers }
     );
   }
 
@@ -46,8 +51,9 @@ export class BesFacultyService {
     if (params.programLevel != null) queryParams.push('ProgramLevel=' + encodeURIComponent(String(params.programLevel)));
     const query = queryParams.length ? '?' + queryParams.join('&') : '';
 
-    return this.http.get(this.global.api + 'BESOnlineGradingSystem/BES_Curriculum' + query, this.global.option).pipe(
-      map(response => response.json() as APIResponse<BesCurriculumResponse>)
+    return this.http.get<APIResponse<BesCurriculumResponse>>(
+      `${this.global.api}BESOnlineGradingSystem/BES_Curriculum${query}`,
+      { headers: this.headers }
     );
   }
 
@@ -59,8 +65,9 @@ export class BesFacultyService {
     if (params.schoolYear != null) queryParams.push('SchoolYear=' + encodeURIComponent(String(params.schoolYear)));
     const query = queryParams.length ? '?' + queryParams.join('&') : '';
 
-    return this.http.get(this.global.api + 'BESOnlineGradingSystem/BES_CurriculumSubject' + query, this.global.option).pipe(
-      map(response => response.json() as APIResponse<BesCurriculumSubjectResponse>)
+    return this.http.get<APIResponse<BesCurriculumSubjectResponse>>(
+      `${this.global.api}BESOnlineGradingSystem/BES_CurriculumSubject${query}`,
+      { headers: this.headers }
     );
   }
 
@@ -73,8 +80,9 @@ export class BesFacultyService {
     if (params.programID != null) queryParams.push('ProgramID=' + encodeURIComponent(String(params.programID)));
     const query = queryParams.length ? '?' + queryParams.join('&') : '';
 
-    return this.http.get(this.global.api + 'BESOnlineGradingSystem/BES_Section_Subject' + query, this.global.option).pipe(
-      map(response => response.json() as APIResponse<BesSectionSubjectResponse>)
+    return this.http.get<APIResponse<BesSectionSubjectResponse>>(
+      `${this.global.api}BESOnlineGradingSystem/BES_Section_Subject${query}`,
+      { headers: this.headers }
     );
   }
 }

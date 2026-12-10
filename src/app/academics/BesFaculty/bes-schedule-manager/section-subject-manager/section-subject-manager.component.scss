@@ -21,11 +21,50 @@
 
 .subject-panel {
     padding: 16px;
-    border: 1px solid #e1e7ee;
-    border-radius: 8px;
+    min-width: 0;
+    border: 1px solid #e7eaf0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(41, 74, 112, .06);
+}
+
+.year-controls {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.year-picker {
+    flex: 1;
+    min-width: 0;
+}
+
+.section-results {
+    height: 55vh;
+    margin-top: 12px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.section-loading {
+    display: grid;
+    place-items: center;
+    height: 100%;
+}
+
+.section-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        padding: 12px 0;
+        border-top: 1px solid #e7eaf0;
+        color: #303843;
+    }
 }
 
 .subject-panel h2 {
+    color: #294a70;
     margin: 0;
     font-size: 16px;
 }

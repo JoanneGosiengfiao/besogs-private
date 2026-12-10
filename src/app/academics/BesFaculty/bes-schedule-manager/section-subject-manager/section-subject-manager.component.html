@@ -9,10 +9,31 @@
   </mat-card-header>
   <mat-card-content class="subject-layout">
     <section class="subject-panel">
-      <h2>Curriculum subjects</h2>
+      <div class="year-controls">
+        <mat-form-field appearance="outline" class="year-picker">
+          <mat-label>School year</mat-label>
+          <mat-select [value]="schoolYear" (selectionChange)="loadSections($event.value)">
+            <mat-option *ngFor="let year of schoolYears" [value]="year.value">{{ year.label }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button type="button" mat-raised-button color="primary" matTooltip="Refresh"
+                aria-label="Refresh sections" [disabled]="loadingSections" (click)="loadSections(schoolYear)">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </div>
+      <h2 id="sections-heading">SECTIONS</h2>
+      <div class="section-results" [attr.aria-busy]="loadingSections">
+        <div *ngIf="loadingSections" class="section-loading" role="status">
+          <mat-spinner [diameter]="48" aria-label="Loading sections"></mat-spinner>
+        </div>
+        <p *ngIf="sectionMessage" role="status">{{ sectionMessage }}</p>
+        <ul *ngIf="sections.length" class="section-list" aria-labelledby="sections-heading" tabindex="0">
+          <li *ngFor="let section of sections">{{ section.sectionName }}</li>
+        </ul>
+      </div>
     </section>
     <section class="subject-panel">
-      <h2>Assigned section subjects</h2>
+      <h2>SUBJECTS</h2>
     </section>
   </mat-card-content>
 </mat-card>
