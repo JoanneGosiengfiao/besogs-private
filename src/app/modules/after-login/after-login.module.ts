@@ -19,6 +19,7 @@ import { MyFacultyComponent } from '../../academics/Besogs/faculty-loads-manager
 import { GradingSytemComponent } from '../../academics/Besogs/grading-sytem/grading-sytem.component';
 import { PlotScheduleComponent } from '../../academics/Besogs/plot-schedule/plot-schedule.component';
 import { BESAreaManagerComponent } from '../../academics/BesFaculty/besarea-manager/besarea-manager.component'
+import { SectionSubjectManagerComponent } from '../../academics/BesFaculty/bes-schedule-manager/section-subject-manager/section-subject-manager.component';
 
 @NgModule({
   imports: [
@@ -43,7 +44,8 @@ import { BESAreaManagerComponent } from '../../academics/BesFaculty/besarea-mana
     MyFacultyComponent,
     GradingSytemComponent,
     PlotScheduleComponent,
-    BESAreaManagerComponent
+    BESAreaManagerComponent,
+    SectionSubjectManagerComponent
 
   ],
   entryComponents: [

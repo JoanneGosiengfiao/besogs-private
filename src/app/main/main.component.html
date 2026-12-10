@@ -62,7 +62,7 @@
           </a>
         </mat-expansion-panel>
 
-        <mat-expansion-panel style="display:inline;padding: 0">
+        <!-- <mat-expansion-panel style="display:inline;padding: 0">
           <mat-expansion-panel-header [collapsedHeight]="'36px'" [expandedHeight]="'36px'" style="padding-left: 7px;">
             <mat-panel-title>
               <i class="material-icons iconsize">calendar_today</i><b>BES Faculty Sched</b>
@@ -104,9 +104,9 @@
           <a [routerLink]="['../main',{outlets:{div:'grading-system'}}]" mat-button>
             <i class="material-icons iconsize">assignment_ind</i> Online Grading System
           </a>
-        </mat-expansion-panel>
-        
-           <mat-expansion-panel style="display:inline;padding: 0">
+        </mat-expansion-panel> -->
+
+        <mat-expansion-panel style="display:inline;padding: 0">
           <mat-expansion-panel-header [collapsedHeight]="'36px'" [expandedHeight]="'36px'" style="padding-left: 7px;">
             <mat-panel-title>
               <i class="material-icons iconsize">person_outline</i><b>BES Faculty Schedule</b>
@@ -116,6 +116,18 @@
           <a [routerLink]="['../main',{outlets:{div:'bes-area-manager'}}]" mat-button>
             <i class="material-icons iconsize">assignment_ind</i> BES Area Manager
           </a>
+
+          <mat-expansion-panel style="display:inline;padding: 0">
+            <mat-expansion-panel-header [collapsedHeight]="'36px'" [expandedHeight]="'36px'" style="padding-left: 7px;">
+              <mat-panel-title>
+                <i class="material-icons iconsize">calendar_today</i>&nbsp;BES Schedule Manager
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <a [routerLink]="['../main',{outlets:{div:'section-subject-manager'}}]" mat-button>
+              <i class="material-icons iconsize">class</i> Section Subject Manager
+            </a>
+          </mat-expansion-panel>
         </mat-expansion-panel>
 
       </mat-expansion-panel>

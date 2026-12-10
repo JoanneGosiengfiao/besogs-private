@@ -8,6 +8,7 @@ import { FacultyLoadsManagerComponent } from '../../academics/Besogs/faculty-loa
 import { GradingSytemComponent } from '../../academics/Besogs/grading-sytem/grading-sytem.component';
 import { PlotScheduleComponent } from '../../academics/Besogs/plot-schedule/plot-schedule.component';
 import { BESAreaManagerComponent } from '../../academics/BesFaculty/besarea-manager/besarea-manager.component'
+import { SectionSubjectManagerComponent } from '../../academics/BesFaculty/bes-schedule-manager/section-subject-manager/section-subject-manager.component';
 
 const routes: Routes = [
   { path: 'home', component: HomeComponent, outlet: 'div' },
@@ -17,7 +18,8 @@ const routes: Routes = [
   { path: 'faculty-loads-manager', component: FacultyLoadsManagerComponent, outlet: 'div' },
   { path: 'grading-system', component: GradingSytemComponent, outlet: 'div' },
   { path: 'plot-class-schedule', component: PlotScheduleComponent, outlet: 'div' },
-  { path: 'bes-area-manager', component: BESAreaManagerComponent, outlet: 'div' }
+  { path: 'bes-area-manager', component: BESAreaManagerComponent, outlet: 'div' },
+  { path: 'section-subject-manager', component: SectionSubjectManagerComponent, outlet: 'div' }
 
 ];
 
