@@ -7,7 +7,11 @@ import { SectionMaintenanceComponent } from '../../academics/Besogs/section-main
 import { FacultyLoadsManagerComponent } from '../../academics/Besogs/faculty-loads-manager/faculty-loads-manager.component';
 import { GradingSytemComponent } from '../../academics/Besogs/grading-sytem/grading-sytem.component';
 import { PlotScheduleComponent } from '../../academics/Besogs/plot-schedule/plot-schedule.component';
-import { BESAreaManagerComponent } from '../../academics/BesFaculty/besarea-manager/besarea-manager.component'
+import { BESAreaHeadManagerComponent } from '../../academics/BesFaculty/besarea-manager/AreaHeadManager/besareahead-manager.component'
+import { EmployeeLookupComponent } from '../../academics/BesFaculty/employee-lookup/employee-lookup.component'
+import { AddAreaHeadComponent } from '../../academics/BesFaculty/besarea-manager/AreaHeadManager/add-area-head/add-area-head.component'
+import { AreaFacultyManagerComponent } from '../../academics/BesFaculty/besarea-manager/AreaFacultyManager/area-faculty-manager.component'
+import { AddAreaFacultyComponent } from '../../academics/BesFaculty/besarea-manager/AreaFacultyManager/add-area-faculty/add-area-faculty.component'
 import { SectionSubjectManagerComponent } from '../../academics/BesFaculty/bes-schedule-manager/section-subject-manager/section-subject-manager.component';
 
 const routes: Routes = [
@@ -18,8 +22,12 @@ const routes: Routes = [
   { path: 'faculty-loads-manager', component: FacultyLoadsManagerComponent, outlet: 'div' },
   { path: 'grading-system', component: GradingSytemComponent, outlet: 'div' },
   { path: 'plot-class-schedule', component: PlotScheduleComponent, outlet: 'div' },
-  { path: 'bes-area-manager', component: BESAreaManagerComponent, outlet: 'div' },
-  { path: 'section-subject-manager', component: SectionSubjectManagerComponent, outlet: 'div' }
+  { path: 'bes-area-head-manager', component: BESAreaHeadManagerComponent, outlet: 'div' },
+  { path: 'section-subject-manager', component: SectionSubjectManagerComponent, outlet: 'div' },
+  { path: 'employee-lookup', component: EmployeeLookupComponent, outlet: 'div' },
+  { path: 'add-area-head', component: AddAreaHeadComponent, outlet: 'div' },
+  { path: 'bes-area-faculty-manager', component: AreaFacultyManagerComponent, outlet: 'div' },
+  { path: 'add-area-faculty', component: AddAreaFacultyComponent, outlet: 'div' },
 
 ];
 

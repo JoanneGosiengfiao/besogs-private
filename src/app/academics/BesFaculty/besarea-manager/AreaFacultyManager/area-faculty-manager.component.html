@@ -1,0 +1,159 @@
+<mat-card class="example-card">
+    <mat-card-header>
+        <mat-card-title><b>Area Faculty Manager</b></mat-card-title>
+        <mat-card-subtitle>This page allows you to assign faculty to different areas.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content class='colo'>
+
+        <div style="width: 100%; display: flex; justify-content: flex-end; align-items: center; margin-bottom: 10px;">
+            <button mat-raised-button color="warn" (click)="clearFilter()" [disabled]="areaList.length == 0"
+                style="margin-right: 8px;">
+                <i class="material-icons iconsize">clear</i>Clear Filter
+            </button>
+
+            <button mat-raised-button color="primary" (click)="openAddAreaFaculty()">
+                <i class="material-icons iconsize">add</i>Add Area Faculty
+            </button>
+        </div>
+
+        <table class="apptable" style="width: 100%; table-layout: fixed;">
+            <thead>
+                <tr>
+                    <th style="width: 35%;">Name</th>
+                    <th style="width: 15%;">Area Level</th>
+                    <th style="width: 20%;">Area Name</th>
+                    <th style="width: 15%;">Status</th>
+                    <th style="width: 15%;">Action</th>
+                </tr>
+                <tr>
+                    <td>
+                        <mat-form-field style="width: 100%;" appearance="outline">
+                            <input matInput placeholder="Filter name" [(ngModel)]="filterName" (keyup)="applyFilter()">
+                        </mat-form-field>
+                    </td>
+                    <td>
+                        <mat-form-field style="width: 100%;" appearance="outline">
+                            <input matInput placeholder="Filter level" [(ngModel)]="filterLevel"
+                                (keyup)="applyFilter()">
+                        </mat-form-field>
+                    </td>
+                    <td>
+                        <mat-form-field style="width: 100%;" appearance="outline">
+                            <input matInput placeholder="Filter area" [(ngModel)]="filterArea" (keyup)="applyFilter()">
+                        </mat-form-field>
+                    </td>
+                    <td>
+                        <mat-form-field style="width: 100%;" appearance="outline">
+                            <mat-select [(ngModel)]="filterStatus" (selectionChange)="applyFilter()">
+                                <mat-option value="all">All</mat-option>
+                                <mat-option value="active">Active</mat-option>
+                                <mat-option value="inactive">Inactive</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </td>
+                    <td>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr
+                    *ngFor="let item of filteredList | paginate: { itemsPerPage: itemsPerPage, currentPage: currentPage }">
+                    <td>{{ item.facultyName }}</td>
+                    <td>{{ item.areaLevel }}</td>
+                    <td>{{ item.areaName }}</td>
+                    <td style="text-align: center;">
+                        <span [style.color]="item.status ? 'green' : 'red'">
+                            <b>{{ item.status ? 'Active' : 'Inactive' }}</b>
+                        </span>
+                    </td>
+                    <td style="text-align: center;">
+                        <button mat-raised-button color="primary" (click)="openEditAreaFaculty(item)"
+                            style="min-width: 36px; width: 36px; height: 36px; padding: 0; line-height: 36px; margin: 0 3px;">
+                            <i class="material-icons" style="font-size: 20px; vertical-align: middle;">edit</i>
+                        </button>
+                        <button mat-raised-button color="warn" (click)="deleteArea(item)"
+                            style="min-width: 36px; width: 36px; height: 36px; padding: 0; line-height: 36px; margin: 0 3px;">
+                            <i class="material-icons" style="font-size: 20px; vertical-align: middle;">delete</i>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="filteredList.length == 0">
+                    <td colspan="5" style="text-align: center;">No records found.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+            <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+        </div>
+
+    </mat-card-content>
+</mat-card>
+
+<ng-template #editAreaDialog>
+    <mat-card class="example-card">
+        <mat-card-header>
+            <div style="display: flex; width: 100%; align-items: center;">
+                <div style="flex: 0 0 80%; margin-left: -10px;">
+                    <mat-card-title><b>Update Area Faculty for SY{{ schoolYear }}</b></mat-card-title>
+                </div>
+                <div style="flex: 0 0 20%; display: flex; justify-content: flex-end;">
+                    <button mat-icon-button color="primary" (click)="closeEditModal()">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </mat-card-header>
+
+        <mat-card-content class='colo'>
+            <table style="margin: 10px; padding: 0px;">
+                <tr>
+                    <td width="110">
+                        <img [src]="editImage" width="90" onError="this.src='assets/noimage.jpg'" />
+                    </td>
+                    <td>
+                        <table class="example-full-width" cellspacing="0">
+                            <tr>
+                                <td width="11%">
+                                    <mat-form-field class="id" style="width: 100px;">
+                                        <input matInput placeholder="ID Number" [(ngModel)]="editFacultyId"
+                                            name="editidno" (keydown)="editKeyDown($event)" maxlength="7">
+                                    </mat-form-field>
+                                    <button mat-mini-fab color="primary" (click)="editEmployeeLookup()"
+                                        style="margin-right: 10px;">
+                                        <mat-icon>search</mat-icon>
+                                    </button>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h3 *ngIf="editFullName" style="margin: 0px">{{ editFullName }}</h3>
+
+                        <div *ngIf="editFullName" style="margin-bottom: 16px;">
+                            <p style="margin: 4px 0;"><strong>{{ editPosition }}</strong></p>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <mat-form-field style="width: 100%;" appearance="outline">
+                <mat-label>Area</mat-label>
+                <mat-select [(ngModel)]="editAreaId" [compareWith]="compareArea">
+                    <mat-option *ngFor="let a of AreaData" [value]="a.id">
+                        {{ a.name }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-slide-toggle [(ngModel)]="editStatus" color="primary">
+                {{ editStatus ? 'Active' : 'Inactive' }}
+            </mat-slide-toggle>
+
+            <mat-dialog-actions align="end">
+                <button mat-raised-button color="primary" (click)="updateArea()"
+                    [disabled]="!hasChanges()">Update</button>
+            </mat-dialog-actions>
+        </mat-card-content>
+    </mat-card>
+</ng-template>
