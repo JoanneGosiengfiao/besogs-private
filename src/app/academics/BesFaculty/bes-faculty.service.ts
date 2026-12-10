@@ -104,7 +104,7 @@ export class BesFacultyService {
     if (params.programID != null) queryParams.push('ProgramID=' + encodeURIComponent(String(params.programID)));
     if (params.yearLevel != null) queryParams.push('YearLevel=' + encodeURIComponent(String(params.yearLevel)));
     // if (params.sectionID != null) queryParams.push('SectionID=' + encodeURIComponent(String(params.sectionID)));
-    // if (params.schoolYear != null) queryParams.push('SchoolYear=' + encodeURIComponent(String(params.schoolYear)));
+    if (params.schoolYear != null) queryParams.push('SchoolYear=' + encodeURIComponent(String(params.schoolYear)));
     const query = queryParams.length ? '?' + queryParams.join('&') : '';
 
     return this.httpClient.get<APIResponse<BesCurriculumSubjectResponse>>(
