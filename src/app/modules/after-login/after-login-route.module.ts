@@ -10,6 +10,8 @@ import { PlotScheduleComponent } from '../../academics/Besogs/plot-schedule/plot
 import { BESAreaHeadManagerComponent } from '../../academics/BesFaculty/besarea-manager/AreaHeadManager/besareahead-manager.component'
 import { EmployeeLookupComponent } from '../../academics/BesFaculty/employee-lookup/employee-lookup.component'
 import { AddAreaHeadComponent } from '../../academics/BesFaculty/besarea-manager/AreaHeadManager/add-area-head/add-area-head.component'
+import { AreaFacultyManagerComponent } from '../../academics/BesFaculty/besarea-manager/AreaFacultyManager/area-faculty-manager.component'
+import { AddAreaFacultyComponent } from '../../academics/BesFaculty/besarea-manager/AreaFacultyManager/add-area-faculty/add-area-faculty.component'
 
 const routes: Routes = [
   { path: 'home', component: HomeComponent, outlet: 'div' },
@@ -21,7 +23,9 @@ const routes: Routes = [
   { path: 'plot-class-schedule', component: PlotScheduleComponent, outlet: 'div' },
   { path: 'bes-area-head-manager', component: BESAreaHeadManagerComponent, outlet: 'div' },
   { path: 'employee-lookup', component: EmployeeLookupComponent, outlet: 'div' },
-  { path: 'add-area-head', component: AddAreaHeadComponent, outlet: 'div' }
+  { path: 'add-area-head', component: AddAreaHeadComponent, outlet: 'div' },
+  { path: 'bes-area-faculty-manager', component: AreaFacultyManagerComponent, outlet: 'div' },
+  { path: 'add-area-faculty', component: AddAreaFacultyComponent, outlet: 'div' },
 
 ];
 

@@ -98,8 +98,10 @@ export class BESAreaHeadManagerComponent implements OnInit {
       text: item.headName + " - " + item.areaName,
       type: "warning",
       showCancelButton: true,
-      confirmButtonText: "Delete",
-      confirmButtonColor: "#d33"
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes",
+      cancelButtonText: "No",
     }).then((result) => {
       if (result.value) {
         this.global.swalLoading("Deleting Area Head");

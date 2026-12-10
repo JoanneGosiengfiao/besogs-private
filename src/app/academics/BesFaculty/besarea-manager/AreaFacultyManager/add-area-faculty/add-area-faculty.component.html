@@ -1,0 +1,66 @@
+<mat-card class="example-card">
+    <mat-card-header>
+        <div style="display: flex; width: 100%; align-items: center;">
+            <div style="flex: 0 0 80%; margin-left: -10px;">
+                <mat-card-title><b>Add Area Faculty for SY{{ schoolYear }}</b></mat-card-title>
+                <mat-card-subtitle>Assign a faculty member to an area.</mat-card-subtitle>
+            </div>
+            <div style="flex: 0 0 20%; display: flex; justify-content: flex-end;">
+                <button mat-icon-button color="primary" (click)="closeModal()">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+        </div>
+    </mat-card-header>
+
+    <mat-card-content class='colo'>
+        <table style="margin: 10px; padding: 0px;">
+            <tr>
+                <td width="110">
+                    <img [src]="image" width="90" onError="this.src='assets/noimage.jpg'" />
+                </td>
+                <td>
+                    <table class="example-full-width" cellspacing="0">
+                        <tr>
+                            <td width="11%">
+                                <mat-form-field class="id" style="width: 100px;">
+                                    <input autofocus matInput placeholder="ID Number" [(ngModel)]="id" name="idno"
+                                        (keydown)="keyDownFunction($event)" maxlength="7">
+                                </mat-form-field>
+                                <button mat-mini-fab color="primary" (click)="employeelookup()"
+                                    style="margin-right: 10px;">
+                                    <mat-icon>search</mat-icon>
+                                </button>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <h3 *ngIf="headerShowContent" style="margin: 0px">{{ fullName }}</h3>
+
+                    <div *ngIf="headerShowContent" style="margin-bottom: 16px;">
+                        <p style="margin: 4px 0;"><strong>{{ position }}</strong></p>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <mat-form-field style="width: 100%;" appearance="outline">
+            <mat-label>Area</mat-label>
+            <mat-select [(ngModel)]="Area">
+                <mat-option *ngFor="let item of AreaData" [value]="item.id">
+                    {{ item.name }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-slide-toggle [(ngModel)]="status" color="primary">
+            {{ status ? 'Active' : 'Inactive' }}
+        </mat-slide-toggle>
+
+        <div style="width: 100%; display: flex; justify-content: flex-end; margin-bottom: 10px; margin-top: 15px;">
+            <button mat-raised-button color="primary" (click)="save()">
+                <i class="material-icons iconsize">add</i>Add Area Faculty
+            </button>
+        </div>
+    </mat-card-content>
+</mat-card>

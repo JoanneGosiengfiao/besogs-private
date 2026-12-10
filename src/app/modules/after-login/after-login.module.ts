@@ -21,6 +21,8 @@ import { PlotScheduleComponent } from '../../academics/Besogs/plot-schedule/plot
 import { BESAreaHeadManagerComponent } from '../../academics/BesFaculty/besarea-manager/AreaHeadManager/besareahead-manager.component'
 import { EmployeeLookupComponent } from '../../academics/BesFaculty/employee-lookup/employee-lookup.component'
 import { AddAreaHeadComponent } from '../../academics/BesFaculty/besarea-manager/AreaHeadManager/add-area-head/add-area-head.component'
+import { AreaFacultyManagerComponent } from '../../academics/BesFaculty/besarea-manager/AreaFacultyManager/area-faculty-manager.component'
+import { AddAreaFacultyComponent } from '../../academics/BesFaculty/besarea-manager/AreaFacultyManager/add-area-faculty/add-area-faculty.component'
 
 @NgModule({
   imports: [
@@ -47,7 +49,9 @@ import { AddAreaHeadComponent } from '../../academics/BesFaculty/besarea-manager
     PlotScheduleComponent,
     BESAreaHeadManagerComponent,
     EmployeeLookupComponent,
-    AddAreaHeadComponent
+    AddAreaHeadComponent,
+    AreaFacultyManagerComponent,
+    AddAreaFacultyComponent
 
   ],
   entryComponents: [

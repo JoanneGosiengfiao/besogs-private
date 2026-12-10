@@ -21,6 +21,7 @@ export class BesFacultyService {
     return this.http.get(this.global.api + 'BESOnlineGradingSystem/Lookup/CONST_BES_Area', this.global.option)
   }
 
+// Area Head
   getBesArea(schoolYear) {
     return this.http.get(this.global.api + 'BESOnlineGradingSystem/BES_Area_Head?schoolYear=' + schoolYear, this.global.option)
   }
@@ -35,5 +36,22 @@ export class BesFacultyService {
 
   deleteBesArea(id) {
     return this.http.delete(this.global.api + 'BESOnlineGradingSystem/BES_Area_Head/' + id, this.global.option)
+  }
+  
+  // Area Faculty
+    getBesAreaFaculty(schoolYear) {
+    return this.http.get(this.global.api + 'BESOnlineGradingSystem/BES_Area_Faculty?schoolYear=' + schoolYear, this.global.option)
+  }
+
+  postBesAreaFaculty(data) {
+    return this.http.post(this.global.api + 'BESOnlineGradingSystem/BES_Area_Faculty', data, this.global.option)
+  }
+
+  putBesAreaFaculty(id, data) {
+    return this.http.put(this.global.api + 'BESOnlineGradingSystem/BES_Area_Faculty/' + id, data, this.global.option)
+  }
+
+  deleteBesAreaFaculty(id) {
+    return this.http.delete(this.global.api + 'BESOnlineGradingSystem/BES_Area_Faculty/' + id, this.global.option)
   }
 }
